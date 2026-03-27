@@ -2,7 +2,12 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Визитка - Массивные контакты</title>
+    <title>Визитка - Премиум шрифты</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
     <style>
         /* 1. Ярко-зеленый фон (Хромакей) */
         html, body {
@@ -41,11 +46,13 @@
             margin-bottom: 30px;
         }
         .company h1 {
-            font-size: 26px;
+            font-size: 28px; /* Чуть увеличили для нового шрифта */
             margin: 0;
             color: #cda45e;
-            font-family: 'Georgia', serif;
-            letter-spacing: 12px; 
+            /* НОВЫЙ ШРИФТ: Playfair Display */
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            letter-spacing: 10px; 
             text-transform: uppercase;
             text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
         }
@@ -54,20 +61,24 @@
         .person {
             margin-top: 10px; 
             color: #cda45e;
-            font-family: 'Georgia', serif;
         }
         .person h2 {
-            font-size: 34px; 
+            font-size: 36px; 
             margin: 0;
-            font-weight: normal;
+            /* НОВЫЙ ШРИФТ: Playfair Display */
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
             text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5); 
         }
         .person .position {
-            font-size: 14px;
-            letter-spacing: 3px; 
-            margin-top: 12px;
+            font-size: 13px;
+            letter-spacing: 4px; 
+            margin-top: 15px;
             color: #a88d55;
             text-transform: uppercase;
+            /* НОВЫЙ ШРИФТ: Montserrat */
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
         }
 
         /* 5. Декоративные линии */
@@ -77,30 +88,31 @@
             background: linear-gradient(90deg, transparent, #cda45e, transparent);
         }
 
-        /* 6. Контакты (ОБНОВЛЕНО) */
+        /* 6. Контакты */
         .contacts-wrapper {
             display: flex;
-            /* Выравниваем весь блок контактов по центру визитки */
             justify-content: center; 
-            margin-top: 45px; /* Немного опустили блок вниз */
+            margin-top: 45px; 
         }
         .contacts {
             display: flex;
             flex-direction: column;
-            gap: 25px; /* Разнесли строки друг от друга */
+            gap: 25px; 
             text-align: left;
-            font-size: 22px; /* Увеличили текст */
+            font-size: 20px; /* Чуть уменьшили, так как Montserrat достаточно широкий */
             color: #e6e0d4; 
-            font-family: 'Arial', sans-serif;
+            /* НОВЫЙ ШРИФТ: Montserrat */
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300; /* Делаем текст легким и изящным */
         }
         .contact-item {
             display: flex;
             align-items: center;
-            gap: 20px; /* Увеличили расстояние между иконкой и текстом */
+            gap: 20px; 
         }
         
         .icon svg {
-            width: 24px; /* Увеличили иконки */
+            width: 24px; 
             height: 24px;
             fill: #cda45e;
             display: block;
@@ -124,11 +136,11 @@
 
         <div class="person">
             <h2>Остапчук Виктория Геннадьевна</h2>
-            <hr class="gold-line" style="width: 180px; margin: 10px auto;">
+            <hr class="gold-line" style="width: 180px; margin: 15px auto;">
             <p class="position">Менеджер по работе с ключевыми клиентами</p>
         </div>
 
-        <hr class="gold-line" style="width: 85%; margin: 25px auto;">
+        <hr class="gold-line" style="width: 85%; margin: 30px auto;">
         
         <div class="contacts-wrapper">
             <div class="contacts">
