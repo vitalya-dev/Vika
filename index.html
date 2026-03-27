@@ -7,7 +7,12 @@
         /* 1. Настройки фона и шрифта */
         body {
             background-color: #1e1e1e;
-            background-image: radial-gradient(circle, #2a2a2c 0%, #151515 100%);
+            
+            /* УМЕНЬШИЛИ ЭФФЕКТ: opacity теперь 0.03 вместо 0.08 */
+            background-image: 
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E"),
+                radial-gradient(circle, #2a2a2c 0%, #111111 100%);
+            
             color: #cda45e;
             font-family: 'Georgia', 'Times New Roman', serif;
             display: flex;
@@ -29,13 +34,14 @@
 
         /* 3. Центральная часть (Имя и должность) */
         .person {
-            /* Увеличили отступ сверху, чтобы компенсировать удаленный логотип */
             margin-top: 80px; 
         }
         .person h2 {
             font-size: 36px;
             margin: 0;
             font-weight: normal;
+            /* Слегка уменьшили тень */
+            text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.3); 
         }
         .person .position {
             font-size: 14px;
@@ -50,6 +56,7 @@
             height: 1px;
             background: linear-gradient(90deg, transparent, #cda45e, transparent);
             margin: 20px 0;
+            box-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
         }
 
         /* 5. Блок контактов */
@@ -57,7 +64,7 @@
             display: flex;
             justify-content: flex-start;
             padding-left: 140px;
-            margin-top: 40px; /* Чуть отодвинули контакты вниз для красоты */
+            margin-top: 40px;
         }
         .contacts {
             text-align: left;
@@ -65,6 +72,7 @@
             line-height: 2.2;
             color: #e0e0e0;
             font-family: 'Arial', sans-serif;
+            text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
         }
         .contact-item {
             display: flex;
@@ -78,6 +86,7 @@
             height: 20px;
             fill: #cda45e;
             display: block;
+            filter: drop-shadow(1px 1px 1px rgba(0,0,0,0.5));
         }
 
         /* 7. Нижняя линия */
