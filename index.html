@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Визитка MSA PROJECT</title>
+    <title>Визитка</title>
     <style>
         /* 1. Настройки фона и шрифта */
         body {
@@ -27,22 +27,10 @@
             position: relative;
         }
 
-        /* 3. Верхняя часть */
-        .header h1 {
-            font-size: 32px;
-            margin: 0;
-            letter-spacing: 2px;
-        }
-        .header .subtitle {
-            font-size: 14px;
-            letter-spacing: 4px;
-            margin-top: 10px;
-            color: #a88d55;
-        }
-
-        /* 4. Центральная часть */
+        /* 3. Центральная часть (Имя и должность) */
         .person {
-            margin-top: 40px;
+            /* Увеличили отступ сверху, чтобы компенсировать удаленный логотип */
+            margin-top: 80px; 
         }
         .person h2 {
             font-size: 36px;
@@ -56,7 +44,7 @@
             color: #a88d55;
         }
 
-        /* 5. Декоративные линии */
+        /* 4. Декоративные линии */
         .gold-line {
             border: none;
             height: 1px;
@@ -64,12 +52,12 @@
             margin: 20px 0;
         }
 
-        /* 6. Блок контактов */
+        /* 5. Блок контактов */
         .contacts-wrapper {
             display: flex;
             justify-content: flex-start;
             padding-left: 140px;
-            margin-top: 30px;
+            margin-top: 40px; /* Чуть отодвинули контакты вниз для красоты */
         }
         .contacts {
             text-align: left;
@@ -84,7 +72,7 @@
             gap: 15px;
         }
         
-        /* Настройки для SVG иконок */
+        /* 6. Настройки для SVG иконок */
         .icon svg {
             width: 20px;
             height: 20px;
@@ -92,10 +80,10 @@
             display: block;
         }
 
-        /* 7. Нижняя линия (опущенная) */
+        /* 7. Нижняя линия */
         .bottom-line-wrapper {
             position: absolute;
-            bottom: 30px; /* Расстояние от нижнего края */
+            bottom: 30px;
             left: 0;
             width: 100%;
         }
@@ -105,12 +93,6 @@
 
     <div class="card">
         
-        <div class="header">
-            <h1>MSA PROJECT</h1>
-            <hr class="gold-line" style="width: 40%; margin: 10px auto;">
-            <p class="subtitle">RESTAURANT MANAGEMENT</p>
-        </div>
-
         <div class="person">
             <h2>Остапчук Виктория Геннадьевна</h2>
             <hr class="gold-line" style="width: 25%; margin: 10px auto;">
