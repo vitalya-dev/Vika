@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Визитка под Chroma Key</title>
+    <title>Визитка - Название компании</title>
     <style>
         /* 1. Ярко-зеленый фон (Хромакей) */
         html, body {
@@ -25,58 +25,70 @@
             box-sizing: border-box;
             text-align: center;
             position: relative;
-            
-            /* Скругление углов */
             border-radius: 30px; 
             overflow: hidden;    
-            
-            /* Тонкая рамка, чтобы сгладить переход */
             border: 1px solid rgba(205, 164, 94, 0.4);
 
-            /* Твой фирменный темный стиль */
             background-color: #1e1e1e;
             background-image: 
                 url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E"),
                 radial-gradient(circle, #2a2a2c 0%, #111111 100%);
         }
 
-        /* 3. Текст и контент (без изменений, чтобы сохранить твой стиль) */
+        /* 3. Название компании (НОВЫЙ БЛОК) */
+        .company {
+            margin-top: 10px;
+            margin-bottom: 30px;
+        }
+        .company h1 {
+            font-size: 26px;
+            margin: 0;
+            color: #cda45e;
+            font-family: 'Georgia', serif;
+            letter-spacing: 12px; /* Широкое расстояние между буквами для стиля */
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+        }
+
+        /* 4. Текстовые блоки (Имя и должность) */
         .person {
-            margin-top: 80px; 
+            margin-top: 10px; /* Уменьшили отступ, так как сверху теперь компания */
             color: #cda45e;
             font-family: 'Georgia', serif;
         }
         .person h2 {
-            font-size: 36px;
+            font-size: 34px; /* Чуть уменьшил имя, чтобы уступить место логотипу */
             margin: 0;
             font-weight: normal;
             text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5); 
         }
         .person .position {
             font-size: 14px;
-            letter-spacing: 5px;
+            letter-spacing: 3px; 
             margin-top: 12px;
             color: #a88d55;
             text-transform: uppercase;
         }
 
+        /* 5. Декоративные линии */
         .gold-line {
             border: none;
             height: 1px;
             background: linear-gradient(90deg, transparent, #cda45e, transparent);
         }
 
+        /* 6. Контакты */
         .contacts-wrapper {
             display: flex;
             justify-content: flex-start;
             padding-left: 140px;
-            margin-top: 40px;
+            margin-top: 35px;
         }
         .contacts {
             text-align: left;
             font-size: 20px;
             line-height: 2.2;
-            color: #ffffff; /* БЕЛЫЕ БУКВЫ ТЕПЕРЬ В БЕЗОПАСНОСТИ */
+            color: #e6e0d4; 
             font-family: 'Arial', sans-serif;
         }
         .contact-item {
@@ -103,13 +115,18 @@
 <body>
 
     <div class="card">
+        
+        <div class="company">
+            <h1>Bospor Group</h1>
+        </div>
+
         <div class="person">
             <h2>Остапчук Виктория Геннадьевна</h2>
             <hr class="gold-line" style="width: 180px; margin: 10px auto;">
-            <p class="position">МЕНЕДЖЕР</p>
+            <p class="position">Менеджер по работе с ключевыми клиентами</p>
         </div>
 
-        <hr class="gold-line" style="width: 85%; margin: 30px auto;">
+        <hr class="gold-line" style="width: 85%; margin: 25px auto;">
         
         <div class="contacts-wrapper">
             <div class="contacts">
