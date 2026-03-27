@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Визитка MSA PROJECT</title>
+    <style>
+        /* 1. Настройки фона и шрифта для всей страницы */
+        body {
+            /* Темный фон с легким свечением по центру для объема */
+            background-color: #1e1e1e;
+            background-image: radial-gradient(circle, #2a2a2c 0%, #151515 100%);
+            color: #cda45e; /* Основной золотистый цвет */
+            font-family: 'Georgia', 'Times New Roman', serif; /* Классический шрифт с засечками */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* 2. Контейнер самой визитки */
+        .card {
+            width: 800px;
+            height: 500px;
+            padding: 40px;
+            box-sizing: border-box;
+            text-align: center;
+            position: relative;
+        }
+
+        /* 3. Верхняя часть (Логотип и сфера) */
+        .header h1 {
+            font-size: 32px;
+            margin: 0;
+            letter-spacing: 2px;
+        }
+        .header .subtitle {
+            font-size: 14px;
+            letter-spacing: 4px;
+            margin-top: 10px;
+            color: #a88d55; /* Чуть более тусклый золотой */
+        }
+
+        /* 4. Центральная часть (Имя и должность) */
+        .person {
+            margin-top: 40px;
+        }
+        .person h2 {
+            font-size: 36px;
+            margin: 0;
+            font-weight: normal;
+        }
+        .person .position {
+            font-size: 14px;
+            letter-spacing: 5px;
+            margin-top: 10px;
+            color: #a88d55;
+        }
+
+        /* 5. Декоративные золотые линии с затуханием по краям */
+        .gold-line {
+            border: none;
+            height: 1px;
+            /* Градиент: прозрачный -> золотой -> прозрачный */
+            background: linear-gradient(90deg, transparent, #cda45e, transparent);
+            margin: 20px 0;
+        }
+
+        /* 6. Блок контактов */
+        .contacts-wrapper {
+            display: flex;
+            justify-content: flex-start;
+            padding-left: 100px; /* Сдвигаем контакты чуть вправо */
+            margin-top: 30px;
+        }
+        .contacts {
+            text-align: left;
+            font-size: 20px;
+            line-height: 2;
+            color: #e0e0e0; /* Светло-серый текст, чтобы легко читался */
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px; /* Расстояние между иконкой и текстом */
+        }
+        .icon {
+            color: #cda45e; /* Иконки делаем золотыми */
+            font-size: 20px;
+        }
+
+        /* 7. Подвал (Сайт) */
+        .footer {
+            position: absolute;
+            bottom: 40px;
+            left: 0;
+            width: 100%;
+        }
+        .footer p {
+            margin: 0;
+            font-size: 18px;
+            color: #cda45e;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        
+        <div class="header">
+            <h1>MSA PROJECT</h1>
+            <hr class="gold-line" style="width: 40%; margin: 10px auto;">
+            <p class="subtitle">RESTAURANT MANAGEMENT</p>
+        </div>
+
+        <div class="person">
+            <h2>Симонов Максим Андреевич</h2>
+            <hr class="gold-line" style="width: 25%; margin: 10px auto;">
+            <p class="position">МЕНЕДЖЕР</p>
+        </div>
+
+        <hr class="gold-line" style="width: 90%; margin: 30px auto;">
+        
+        <div class="contacts-wrapper">
+            <div class="contacts">
+                <div class="contact-item">
+                    <span class="icon">📞</span>
+                    <span>+7 (978) XXX-XX-XX</span>
+                </div>
+                <div class="contact-item">
+                    <span class="icon">✉️</span>
+                    <span>max@mail.ru</span>
+                </div>
+                <div class="contact-item">
+                    <span class="icon">📍</span>
+                    <span>г. Севастополь, ул. Ленина, д. 12</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <hr class="gold-line" style="width: 90%; margin: 0 auto 15px auto;">
+            <p>www.msaproject.ru</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
