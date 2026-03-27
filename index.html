@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Визитка - Название компании</title>
+    <title>Визитка - Массивные контакты</title>
     <style>
         /* 1. Ярко-зеленый фон (Хромакей) */
         html, body {
@@ -35,7 +35,7 @@
                 radial-gradient(circle, #2a2a2c 0%, #111111 100%);
         }
 
-        /* 3. Название компании (НОВЫЙ БЛОК) */
+        /* 3. Название компании */
         .company {
             margin-top: 10px;
             margin-bottom: 30px;
@@ -45,19 +45,19 @@
             margin: 0;
             color: #cda45e;
             font-family: 'Georgia', serif;
-            letter-spacing: 12px; /* Широкое расстояние между буквами для стиля */
+            letter-spacing: 12px; 
             text-transform: uppercase;
             text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
         }
 
         /* 4. Текстовые блоки (Имя и должность) */
         .person {
-            margin-top: 10px; /* Уменьшили отступ, так как сверху теперь компания */
+            margin-top: 10px; 
             color: #cda45e;
             font-family: 'Georgia', serif;
         }
         .person h2 {
-            font-size: 34px; /* Чуть уменьшил имя, чтобы уступить место логотипу */
+            font-size: 34px; 
             margin: 0;
             font-weight: normal;
             text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5); 
@@ -77,29 +77,31 @@
             background: linear-gradient(90deg, transparent, #cda45e, transparent);
         }
 
-        /* 6. Контакты */
+        /* 6. Контакты (ОБНОВЛЕНО) */
         .contacts-wrapper {
             display: flex;
-            justify-content: flex-start;
-            padding-left: 140px;
-            margin-top: 35px;
+            /* Выравниваем весь блок контактов по центру визитки */
+            justify-content: center; 
+            margin-top: 45px; /* Немного опустили блок вниз */
         }
         .contacts {
+            display: flex;
+            flex-direction: column;
+            gap: 25px; /* Разнесли строки друг от друга */
             text-align: left;
-            font-size: 20px;
-            line-height: 2.2;
+            font-size: 22px; /* Увеличили текст */
             color: #e6e0d4; 
             font-family: 'Arial', sans-serif;
         }
         .contact-item {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 20px; /* Увеличили расстояние между иконкой и текстом */
         }
         
         .icon svg {
-            width: 20px;
-            height: 20px;
+            width: 24px; /* Увеличили иконки */
+            height: 24px;
             fill: #cda45e;
             display: block;
         }
