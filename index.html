@@ -2,24 +2,19 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Визитка</title>
+    <title>Визитка под Chroma Key</title>
     <style>
-        /* 1. Настройки фона и шрифта */
-        body {
-            background-color: #1e1e1e;
-            
-            /* УМЕНЬШИЛИ ЭФФЕКТ: opacity теперь 0.03 вместо 0.08 */
-            background-image: 
-                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E"),
-                radial-gradient(circle, #2a2a2c 0%, #111111 100%);
-            
-            color: #cda45e;
-            font-family: 'Georgia', 'Times New Roman', serif;
+        /* 1. Ярко-зеленый фон (Хромакей) */
+        html, body {
+            background-color: #00ff00 !important; 
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
-            margin: 0;
+            overflow: hidden; 
         }
 
         /* 2. Контейнер визитки */
@@ -30,36 +25,47 @@
             box-sizing: border-box;
             text-align: center;
             position: relative;
+            
+            /* Скругление углов */
+            border-radius: 30px; 
+            overflow: hidden;    
+            
+            /* Тонкая рамка, чтобы сгладить переход */
+            border: 1px solid rgba(205, 164, 94, 0.4);
+
+            /* Твой фирменный темный стиль */
+            background-color: #1e1e1e;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E"),
+                radial-gradient(circle, #2a2a2c 0%, #111111 100%);
         }
 
-        /* 3. Центральная часть (Имя и должность) */
+        /* 3. Текст и контент (без изменений, чтобы сохранить твой стиль) */
         .person {
             margin-top: 80px; 
+            color: #cda45e;
+            font-family: 'Georgia', serif;
         }
         .person h2 {
             font-size: 36px;
             margin: 0;
             font-weight: normal;
-            /* Слегка уменьшили тень */
-            text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.3); 
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5); 
         }
         .person .position {
             font-size: 14px;
             letter-spacing: 5px;
-            margin-top: 10px;
+            margin-top: 12px;
             color: #a88d55;
+            text-transform: uppercase;
         }
 
-        /* 4. Декоративные линии */
         .gold-line {
             border: none;
             height: 1px;
             background: linear-gradient(90deg, transparent, #cda45e, transparent);
-            margin: 20px 0;
-            box-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
         }
 
-        /* 5. Блок контактов */
         .contacts-wrapper {
             display: flex;
             justify-content: flex-start;
@@ -70,9 +76,8 @@
             text-align: left;
             font-size: 20px;
             line-height: 2.2;
-            color: #e0e0e0;
+            color: #ffffff; /* БЕЛЫЕ БУКВЫ ТЕПЕРЬ В БЕЗОПАСНОСТИ */
             font-family: 'Arial', sans-serif;
-            text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
         }
         .contact-item {
             display: flex;
@@ -80,19 +85,16 @@
             gap: 15px;
         }
         
-        /* 6. Настройки для SVG иконок */
         .icon svg {
             width: 20px;
             height: 20px;
             fill: #cda45e;
             display: block;
-            filter: drop-shadow(1px 1px 1px rgba(0,0,0,0.5));
         }
 
-        /* 7. Нижняя линия */
         .bottom-line-wrapper {
             position: absolute;
-            bottom: 30px;
+            bottom: 35px;
             left: 0;
             width: 100%;
         }
@@ -101,38 +103,31 @@
 <body>
 
     <div class="card">
-        
         <div class="person">
             <h2>Остапчук Виктория Геннадьевна</h2>
-            <hr class="gold-line" style="width: 25%; margin: 10px auto;">
+            <hr class="gold-line" style="width: 180px; margin: 10px auto;">
             <p class="position">МЕНЕДЖЕР</p>
         </div>
 
-        <hr class="gold-line" style="width: 90%; margin: 30px auto;">
+        <hr class="gold-line" style="width: 85%; margin: 30px auto;">
         
         <div class="contacts-wrapper">
             <div class="contacts">
                 <div class="contact-item">
                     <span class="icon">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
-                        </svg>
+                        <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
                     </span>
                     <span>+7 (978) 456-83-45</span>
                 </div>
                 <div class="contact-item">
                     <span class="icon">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-                        </svg>
+                        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
                     </span>
                     <span>v.ostapchuk@mail.ru</span>
                 </div>
                 <div class="contact-item">
                     <span class="icon">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
-                        </svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                     </span>
                     <span>г. Керчь, ул. Гайдара, д. 18</span>
                 </div>
@@ -140,9 +135,8 @@
         </div>
 
         <div class="bottom-line-wrapper">
-            <hr class="gold-line" style="width: 90%; margin: 0 auto;">
+            <hr class="gold-line" style="width: 85%; margin: 0 auto;">
         </div>
-
     </div>
 
 </body>
