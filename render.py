@@ -1,42 +1,73 @@
 import os
+import sys
+import subprocess
 from playwright.sync_api import sync_playwright
 
-def create_card_screenshot():
+def create_and_process_card():
+    # 1. Получаем полные пути к файлам
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    html_file = f"file://{current_dir}/index.html"
+    temp_img = os.path.join(current_dir, "temp_card.png")
+    final_img = os.path.join(current_dir, "final_card.png")
+
     print("Бро, запускаю браузер в высоком разрешении...")
     
+    # 2. Делаем скриншот через Playwright
     with sync_playwright() as p:
-        # Запускаем браузер
         browser = p.chromium.launch(headless=True)
         
-        # --- ВОТ ОНА, МАГИЯ ВЫСОКОГО РАЗРЕШЕНИЯ ---
-        # device_scale_factor=3 увеличит разрешение ровно в 3 раза. 
-        # Карточка 800x500 сохранится в шикарном размере 2400x1500!
-        # Можешь поставить 4, если нужна прям гигантская картинка.
-        context = browser.new_context(device_scale_factor=4) 
-        
-        # Создаем страницу в этом "прокачанном" контексте
+        # Увеличиваем разрешение в 3 раза
+        context = browser.new_context(device_scale_factor=3) 
         page = context.new_page()
 
-        # Получаем полный путь к твоему index.html
-        current_dir = os.path.dirname(os.path.abspath(__file__))
-        file_url = f"file://{current_dir}/index.html"
-
-        print(f"Открываю файл: {file_url}")
-        page.goto(file_url)
-
-        # Ждем, пока загрузятся крутые шрифты и текстура кожи
+        print("Загружаю визитку, шрифты и текстуру кожи...")
+        page.goto(html_file)
         page.wait_for_load_state("networkidle")
 
-        print("Делаю кристально четкий скриншот...")
+        print("Делаю скриншот узла...")
         card_element = page.locator(".card")
-
-        # Сохраняем результат
-        output_filename = "ready_card_hires.png"
-        card_element.screenshot(path=output_filename)
-
-        print(f"Готово! Скриншот высокого разрешения сохранен как {output_filename}")
+        card_element.screenshot(path=temp_img)
         
         browser.close()
 
+    print("Скриншот готов! Передаю магию ImageMagick...")
+
+    # 3. Формируем команду для ImageMagick
+    command = [
+        "magick", 
+        temp_img, 
+        "-fuzz", "15%", 
+        "-transparent", "#00ff00", 
+        final_img
+    ]
+    
+    # 4. Запускаем вырезание фона и открываем результат
+    try:
+        subprocess.run(command, check=True)
+        print("Успех, бро! Зеленый фон удален.")
+        
+        # Удаляем черновик с зелеными углами
+        if os.path.exists(temp_img):
+            os.remove(temp_img)
+            
+        print(f"🎉 Твоя идеальная визитка сохранена как: {final_img}")
+        
+        # --- НОВАЯ МАГИЯ: ОТКРЫВАЕМ КАРТИНКУ ---
+        print("Открываю картинку, чтобы ты заценил результат...")
+        if sys.platform == "win32":
+            # Для Windows
+            os.startfile(final_img)
+        elif sys.platform == "darwin":
+            # Для macOS
+            subprocess.run(["open", final_img])
+        else:
+            # Для Linux
+            subprocess.run(["xdg-open", final_img])
+            
+    except FileNotFoundError:
+        print("Ошибка: Система не видит команду 'magick'.")
+    except subprocess.CalledProcessError:
+        print("Ошибка: ImageMagick ругается на файл. Проверь команду.")
+
 if __name__ == "__main__":
-    create_card_screenshot()
+    create_and_process_card()
