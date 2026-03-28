@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Визитка - Четкое Тиснение</title>
+    <title>Визитка - Премиум Кожа</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +22,7 @@
             overflow: hidden; 
         }
 
-        /* 2. Контейнер визитки */
+        /* 2. Основной контейнер визитки */
         .card {
             width: 800px;
             height: 500px;
@@ -33,22 +33,43 @@
             /*border-radius: 30px; */
             overflow: hidden;    
             
-            border: 4px solid rgba(205, 164, 94, 0.4);
+            /* Убрали внешнюю границу, чтобы край был чистым */
+            border: none;
+            
             background-color: #000000; 
 
-            /* Темная кожа */
+            /* Кожа с осветленным градиентом для видимости фактуры */
             background-image: 
-                linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), 
+                linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), 
                 url('leather.jpg'); 
             
-            background-size: cover, cover; 
+            /* Растягиваем от края до края без обрезки */
+            background-size: 100% 100%, 100% 100%; 
             background-position: center, center;
             background-repeat: no-repeat, no-repeat;
             
-            box-shadow: inset 0 0 120px rgba(0,0,0,0.9); 
+            /* Очень легкая тень, чтобы не прятать края */
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5); 
         }
 
-        /* --- Внутренние элементы (ЧЕТКОЕ ТИСНЕНИЕ) --- */
+        /* --- 3. ВНУТРЕННЯЯ ЗОЛОТАЯ РАМКА --- */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 15px; 
+            bottom: 15px;
+            left: 15px;
+            right: 15px;
+            border: 4px solid rgba(212, 175, 55, 0.6); 
+            border-radius: 18px; 
+            pointer-events: none; 
+            box-shadow: 
+                inset 0 0 5px rgba(0,0,0,0.6), 
+                0 0 5px rgba(0,0,0,0.6),
+                0 0 2px rgba(212, 175, 55, 0.2);
+        }
+
+        /* --- 4. Текстовые блоки (ЧЕТКОЕ ТИСНЕНИЕ) --- */
 
         .company {
             margin-top: 10px;
@@ -57,14 +78,11 @@
         .company h1 {
             font-size: 28px; 
             margin: 0;
-            /* Возвращаем благородное золото */
             color: #d4af37; 
             font-family: 'Playfair Display', serif;
             font-weight: 600;
             letter-spacing: 10px; 
             text-transform: uppercase;
-
-            /* Эффект вдавленного текста: темная тень сверху-слева, светлый блик снизу-справа */
             text-shadow: 
                 -1px -1px 2px rgba(0,0,0,0.9),
                 1px 1px 1px rgba(255, 255, 255, 0.15);
@@ -79,7 +97,6 @@
             color: #d4af37;
             font-family: 'Playfair Display', serif;
             font-weight: 400;
-            
             text-shadow: 
                 -1px -1px 2px rgba(0,0,0,0.9),
                 1px 1px 1px rgba(255, 255, 255, 0.15);
@@ -88,14 +105,14 @@
             font-size: 13px;
             letter-spacing: 4px; 
             margin-top: 15px;
-            color: #bfa15f; /* Чуть мягче для подзаголовка */
+            color: #bfa15f; 
             text-transform: uppercase;
             font-family: 'Montserrat', sans-serif;
             font-weight: 500;
-            
             text-shadow: -1px -1px 1px rgba(0,0,0,0.9);
         }
 
+        /* --- 5. Декоративные линии --- */
         .gold-line {
             border: none;
             height: 1px;
@@ -103,6 +120,7 @@
             box-shadow: 0 1px 1px rgba(255,255,255,0.1), 0 -1px 1px rgba(0,0,0,0.8); 
         }
 
+        /* --- 6. Контакты --- */
         .contacts-wrapper {
             display: flex;
             justify-content: center; 
@@ -114,10 +132,9 @@
             gap: 25px; 
             text-align: left;
             font-size: 20px;
-            color: #f0ebe1; /* Светлый, плотный кремовый */
+            color: #f0ebe1; 
             font-family: 'Montserrat', sans-serif;
             font-weight: 300; 
-
             text-shadow: 
                 -1px -1px 2px rgba(0,0,0,0.9),
                 1px 1px 1px rgba(255, 255, 255, 0.1); 
@@ -133,7 +150,6 @@
             height: 24px;
             fill: #d4af37; 
             display: block;
-            /* Тень для объема иконки */
             filter: drop-shadow(-1px -1px 1px rgba(0,0,0,0.8)) drop-shadow(1px 1px 0px rgba(255,255,255,0.15));
         }
 
