@@ -4,13 +4,15 @@ import subprocess
 from playwright.sync_api import sync_playwright
 
 def create_and_process_card():
-    # 1. Получаем полные пути к файлам
+    # 1. Задаем адрес нашего локального сервера
+    target_url = "http://localhost:8000/"
+    
+    # Пути для сохранения картинок (сохраняем в папку, откуда запущен скрипт)
     current_dir = os.path.dirname(os.path.abspath(__file__))
-    html_file = f"file://{current_dir}/index.html"
     temp_img = os.path.join(current_dir, "temp_card.png")
     final_img = os.path.join(current_dir, "final_card.png")
 
-    print("Бро, запускаю браузер в высоком разрешении...")
+    print(f"Бро, запускаю браузер и перехожу на {target_url} ...")
     
     # 2. Делаем скриншот через Playwright
     with sync_playwright() as p:
@@ -21,7 +23,9 @@ def create_and_process_card():
         page = context.new_page()
 
         print("Загружаю визитку, шрифты и текстуру кожи...")
-        page.goto(html_file)
+        page.goto(target_url)
+        
+        # Ждем полной загрузки сети
         page.wait_for_load_state("networkidle")
 
         print("Делаю скриншот узла...")
@@ -52,16 +56,13 @@ def create_and_process_card():
             
         print(f"🎉 Твоя идеальная визитка сохранена как: {final_img}")
         
-        # --- НОВАЯ МАГИЯ: ОТКРЫВАЕМ КАРТИНКУ ---
+        # Открываем готовую картинку
         print("Открываю картинку, чтобы ты заценил результат...")
         if sys.platform == "win32":
-            # Для Windows
             os.startfile(final_img)
         elif sys.platform == "darwin":
-            # Для macOS
             subprocess.run(["open", final_img])
         else:
-            # Для Linux
             subprocess.run(["xdg-open", final_img])
             
     except FileNotFoundError:
