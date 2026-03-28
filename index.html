@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Визитка - Премиум Кожа</title>
+    <title>Визитка - Легкое Тиснение</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,29 +30,23 @@
             box-sizing: border-box;
             text-align: center;
             position: relative;
-            /*border-radius: 30px; */
             overflow: hidden;    
             
-            /* Убрали внешнюю границу, чтобы край был чистым */
             border: none;
-            
             background-color: #000000; 
 
-            /* Кожа с осветленным градиентом для видимости фактуры */
             background-image: 
                 linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.8)), 
                 url('leather.jpg'); 
             
-            /* Растягиваем от края до края без обрезки */
-            background-size: 100% 100%, 100% 100%; 
+            background-size: cover, cover; 
             background-position: center, center;
             background-repeat: no-repeat, no-repeat;
             
-            /* Очень легкая тень, чтобы не прятать края */
             box-shadow: inset 0 0 10px rgba(0,0,0,0.5); 
         }
 
-        /* --- 3. ВНУТРЕННЯЯ ЗОЛОТАЯ РАМКА --- */
+        /* 3. ВНУТРЕННЯЯ ЗОЛОТАЯ РАМКА */
         .card::before {
             content: '';
             position: absolute;
@@ -69,7 +63,7 @@
                 0 0 2px rgba(212, 175, 55, 0.2);
         }
 
-        /* --- 4. Текстовые блоки (ЧЕТКОЕ ТИСНЕНИЕ) --- */
+        /* --- 4. Текстовые блоки (ОЧЕНЬ ЛЕГКОЕ ТИСНЕНИЕ) --- */
 
         .company {
             margin-top: 10px;
@@ -78,14 +72,20 @@
         .company h1 {
             font-size: 28px; 
             margin: 0;
-            color: #d4af37; 
             font-family: 'Playfair Display', serif;
             font-weight: 600;
             letter-spacing: 10px; 
             text-transform: uppercase;
+            
+            background-image: linear-gradient(rgba(212, 175, 55, 0.94), rgba(212, 175, 55, 0.94)), url('leather.jpg');
+            background-size: cover;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            /* Сделали тень слабее (0.6 вместо 0.9) */
             text-shadow: 
-                -1px -1px 2px rgba(0,0,0,0.9),
-                1px 1px 1px rgba(255, 255, 255, 0.15);
+                -1px -1px 1px rgba(0,0,0,0.6),
+                1px 1px 1px rgba(255, 255, 255, 0.1);
         }
 
         .person {
@@ -94,33 +94,45 @@
         .person h2 {
             font-size: 36px; 
             margin: 0;
-            color: #d4af37;
             font-family: 'Playfair Display', serif;
             font-weight: 400;
+
+            background-image: linear-gradient(rgba(212, 175, 55, 0.94), rgba(212, 175, 55, 0.94)), url('leather.jpg');
+            background-size: cover;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            /* Сделали тень слабее */
             text-shadow: 
-                -1px -1px 2px rgba(0,0,0,0.9),
-                1px 1px 1px rgba(255, 255, 255, 0.15);
+                -1px -1px 1px rgba(0,0,0,0.6),
+                1px 1px 1px rgba(255, 255, 255, 0.1);
         }
         .person .position {
             font-size: 13px;
             letter-spacing: 4px; 
             margin-top: 15px;
-            color: #bfa15f; 
             text-transform: uppercase;
             font-family: 'Montserrat', sans-serif;
             font-weight: 500;
-            text-shadow: -1px -1px 1px rgba(0,0,0,0.9);
+
+            background-image: linear-gradient(rgba(191, 161, 95, 0.94), rgba(191, 161, 95, 0.94)), url('leather.jpg');
+            background-size: cover;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            /* Совсем легкая тень для мелкого шрифта */
+            text-shadow: -1px -1px 1px rgba(0,0,0,0.4);
         }
 
-        /* --- 5. Декоративные линии --- */
+        /* 5. Декоративные линии */
         .gold-line {
             border: none;
             height: 1px;
             background: linear-gradient(90deg, transparent, #d4af37, transparent);
-            box-shadow: 0 1px 1px rgba(255,255,255,0.1), 0 -1px 1px rgba(0,0,0,0.8); 
+            box-shadow: 0 1px 1px rgba(255,255,255,0.1), 0 -1px 1px rgba(0,0,0,0.6); 
         }
 
-        /* --- 6. Контакты --- */
+        /* 6. Контакты */
         .contacts-wrapper {
             display: flex;
             justify-content: center; 
@@ -132,12 +144,18 @@
             gap: 25px; 
             text-align: left;
             font-size: 20px;
-            color: #f0ebe1; 
             font-family: 'Montserrat', sans-serif;
             font-weight: 300; 
+
+            background-image: linear-gradient(rgba(240, 235, 225, 0.96), rgba(240, 235, 225, 0.96)), url('leather.jpg');
+            background-size: cover;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            /* Смягчили вдавленность для контактов */
             text-shadow: 
-                -1px -1px 2px rgba(0,0,0,0.9),
-                1px 1px 1px rgba(255, 255, 255, 0.1); 
+                -1px -1px 1px rgba(0,0,0,0.6),
+                1px 1px 0px rgba(255, 255, 255, 0.05); 
         }
         .contact-item {
             display: flex;
@@ -150,7 +168,7 @@
             height: 24px;
             fill: #d4af37; 
             display: block;
-            filter: drop-shadow(-1px -1px 1px rgba(0,0,0,0.8)) drop-shadow(1px 1px 0px rgba(255,255,255,0.15));
+            filter: drop-shadow(-1px -1px 1px rgba(0,0,0,0.6)) drop-shadow(1px 1px 0px rgba(255,255,255,0.1));
         }
 
         .bottom-line-wrapper {
